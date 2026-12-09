@@ -114,6 +114,7 @@ allow-build-scripts = [
     "vergen",
     "vergen-gitcl",
     "vergen-lib",
+    "walkdir",
     "zerocopy",
     "zip",
     "zmij",
