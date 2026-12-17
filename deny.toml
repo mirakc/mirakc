@@ -74,6 +74,7 @@ wildcards = "deny"
 allow-build-scripts = [
     "anyhow",
     "constant_time_eq",
+    "cpufeatures",
     "crc32fast",
     "crossbeam",
     "crossbeam-utils",
