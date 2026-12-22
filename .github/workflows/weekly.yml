@@ -1,8 +1,7 @@
 name: weekly
 
 on:
-  schedule:
-    - cron: '19 19 * * 5'  # every Friday
+  # Triggered externally on a schedule.
   workflow_dispatch:
 
 permissions: {}

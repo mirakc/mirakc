@@ -1,8 +1,8 @@
 name: daily-on-release
 
 on:
-  schedule:
-    - cron: '16 16 * * *' # UTC
+  # Triggered externally on a schedule.
+  workflow_dispatch:
 
 permissions: {}
 

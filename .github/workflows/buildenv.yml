@@ -1,8 +1,7 @@
 name: buildenv
 
 on:
-  schedule:
-    - cron: '12 12 * * *' # UTC
+  # Triggered externally on a schedule.
   workflow_dispatch:
 
 permissions: {}
