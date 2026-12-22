@@ -743,17 +743,21 @@ mod tests {
 
         let mut buf = [0u8; 6];
 
-        let result = output.read(&mut buf).await;
-        assert!(result.is_ok());
-        assert_eq!(5, result.unwrap());
-        assert_eq!(b"hello\0", &buf);
-
         let waker = noop_waker();
         let mut cx = Context::from_waker(&waker);
 
         let mut rbuf = ReadBuf::new(&mut buf);
         let poll = Pin::new(&mut output).poll_read(&mut cx, &mut rbuf);
         assert!(poll.is_pending());
+
+        let result = output.read(&mut buf).await;
+        assert!(result.is_ok());
+        assert_eq!(5, result.unwrap());
+        assert_eq!(b"hello\0", &buf);
+
+        let mut rbuf = ReadBuf::new(&mut buf);
+        let poll = Pin::new(&mut output).poll_read(&mut cx, &mut rbuf);
+        assert!(poll.is_ready());
 
         drop(input);
 
