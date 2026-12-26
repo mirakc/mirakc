@@ -10,7 +10,9 @@ jobs:
     strategy:
       matrix:
         runner:
-          - macos-latest
+          # macos runner seems to be failing...
+          # see: https://github.com/orgs/community/discussions/211885
+          #- macos-latest
           - ubuntu-latest
         rust:
           - stable
