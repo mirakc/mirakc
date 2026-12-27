@@ -140,13 +140,13 @@ at the same time even on ROCK64 (DRAM: 1GB).
 ### After running for 1 day
 
 The following table is a snippet from the result of `docker stats` at idle after
-running for 1 day on Raspberry Pi 4B (DRAM: 4GB):
+running for 1 day on Raspberry Pi 4B (DRAM: 8GB):
 
 ```
-NAME           MEM USAGE / LIMIT    MEM %  NET I/O          BLOCK I/O
-mirakc-alpine  19.5MiB / 3.704GiB   0.51%  7.45GB / 38.3MB  246kB / 15.6MB
-mirakc-debian  26.47MiB / 3.704GiB  0.70%  7.49GB / 34.6MB  221kB / 15.6MB
-mirakurun      123.6MiB / 3.704GiB  3.26%  61.3GB / 290MB   83.5MB / 1.36GB
+NAME           MEM USAGE / LIMIT    MEM %  NET I/O          BLOCK I/O    PIDS
+mirakc-debian  19.06MiB / 7.635GiB  0.24%  3.76GB / 6.73MB  0B / 8.06MB  6
+mirakc-alpine  18.93MiB / 7.635GiB  0.24%  3.75GB / 7.16MB  0B / 8.02MB  6
+mirakurun      72.20MiB / 7.635GiB  0.92%  67.5GB / 118MB   0B / 288MB   25
 ```
 
 The environment variable `MALLOC_ARENA_MAX=2` is specified in containers.
@@ -154,16 +154,16 @@ The environment variable `MALLOC_ARENA_MAX=2` is specified in containers.
 The `mirakurun` container installed a few packages at the start time.  That
 increased the amount of I/O data but it seems to be less than several GB.
 
-### 8 TS streams at the same time
+### 6 TS streams at the same time
 
-mirakc is lower CPU usage and 75% smaller memory consumption than Mirakurun:
+mirakc is lower CPU usage and 85% smaller memory consumption than Mirakurun:
 
-|        | mirakc/2.0.0 (Alpine) | mirakc/2.0.0 (Debian) | Mirakurun/3.9.0-rc.2 |
-|--------|-----------------------|-----------------------|----------------------|
-| CPU    | +26..28%              | +26..28%              | +32..36%             |
-| Memory | +26..27MB             | +26..27MB             | +112MB..121MB        |
-| Load1  | +0.59..1.81           | +0.64..1.57           | +0.91..1.79          |
-| TX     | +155..155Mbps         | +155..155Mbps         | +154..155Mbps        |
+|        | mirakc/3.4.98 (Alpine) | mirakc/3.4.98 (Debian) | Mirakurun/4.3.0 |
+|--------|------------------------|------------------------|-----------------|
+| CPU    | +16..18%               | +16..19%               | +19..24%        |
+| Memory | +16..30MB              | +18..25MB              | +108MB..160MB   |
+| Load1  | +0.24..1.22            | +0.51..1.08            | +0.44..1.21     |
+| TX     | +84..93Mbps            | +98..103bps            | +87..105Mbps    |
 
 where `+` means that the value is an amount of increase from its stationary value.
 
