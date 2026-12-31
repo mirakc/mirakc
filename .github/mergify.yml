@@ -2,7 +2,9 @@ pull_request_rules:
   - name: Automatically approve Dependabot PRs
     conditions:
       - author = dependabot[bot]
-      - check-success = build / build (macos-latest, stable)
+      # macos runner seems to be failing...
+      # see: https://github.com/orgs/community/discussions/211885
+      #- check-success = build / build (macos-latest, stable)
       - check-success = build / build (ubuntu-latest, stable)
       - check-success = cross-build / cross-build (ubuntu-latest, stable, i686-unknown-linux-gnu)
       - check-success = cross-build / cross-build (ubuntu-latest, stable, arm-unknown-linux-gnueabi)
