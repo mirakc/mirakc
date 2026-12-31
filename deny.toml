@@ -76,8 +76,6 @@ allow-build-scripts = [
     "constant_time_eq",
     "cpufeatures",
     "crc32fast",
-    "crossbeam",
-    "crossbeam-utils",
     "fuser",
     "generic-array",
     "getrandom",
@@ -87,7 +85,6 @@ allow-build-scripts = [
     # NOTE: The environment variable `ICU4X_DATA_DIR` is used for replacing data.
     "icu_properties_data",
     "libc",
-    "lock_api",
     "memoffset",
     "mime_guess",
     "mirakc",
@@ -101,23 +98,18 @@ allow-build-scripts = [
     "prettyplease",
     "proc-macro2",
     "quote",
-    "ref-cast",
     "rustix",
     "rustversion",
-    "semver",
     "serde",
     "serde_core",
     "serde_json",
-    "slab",
     "thiserror",
-    "typenum",
     "utoipa-swagger-ui",
     "vergen",
     "vergen-gitcl",
     "vergen-lib",
     "walkdir",
     "zerocopy",
-    "zip",
     "zmij",
 ]
 include-dependencies = true
@@ -130,7 +122,6 @@ allow = [
     { path = "pjdfs.sh" },
     { path = "tests/bsd_pjdfs.sh" },
     { path = "tests/macos_pjdfs.sh" },
-    { path = "tests/test_passthrough.sh" },
     { path = "xfstests.sh" },
 ]
 
@@ -144,12 +135,6 @@ allow = [
 crate = "sharded-slab"
 allow = [
     { path = "bin/loom.sh" },
-]
-
-[[bans.build.bypass]]
-crate = "tracing"
-allow = [
-    { path = "test-macros/bin/macro-results.sh" },
 ]
 
 [[bans.build.bypass]]
